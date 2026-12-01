@@ -1,0 +1,11 @@
+# 保護含個人姓名、訂位編號與本機交接紀錄的檔案（不上傳公開 GitHub）
+*.pdf
+*_私密完整版.*
+對話脈絡摘要.md
+.DS_Store
+Thumbs.db
+
+# 本機參考文件與備份（GitHub Pages 僅需 index.html 與 sw.js）
+2026大阪五天四夜行程計畫.md
+2026大阪五天四夜手機行程.html
+images/

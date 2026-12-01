@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="大阪行程" />
+  <title>2026 大阪・京都・奈良 五天四夜手機行程</title>
+  <style>
+    /* Light: Tailwind Slate | Dark: Catppuccin Mocha */
+    :root {
+      --bg: #f8fafc;          /* slate-50 */
+      --card: #ffffff;
+      --card-2: #f1f5f9;      /* slate-100 */
+      --text: #0f172a;        /* slate-900 */
+      --muted: #475569;       /* slate-600 */
+      --border: #e2e8f0;      /* slate-200 */
+      --border-strong: #cbd5e1; /* slate-300 */
+      --primary: #1e293b;     /* slate-800 */
+      --primary-fg: #f8fafc;  /* slate-50 */
+      --primary-soft: #f1f5f9;/* slate-100 */
+      --primary-soft-text: #334155; /* slate-700 */
+      --accent: #e11d48;      /* rose-600 */
+      --amber: #d97706;       /* amber-600 */
+      --green: #059669;       /* emerald-600 */
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #11111b;        /* Catppuccin Crust */
+        --card: #1e1e2e;      /* Catppuccin Base */
+        --card-2: #28293d;    /* Catppuccin Surface0+ */
+        --text: #cdd6f4;      /* Catppuccin Text */
+        --muted: #a6adc8;     /* Catppuccin Subtext0 */
+        --border: #313244;    /* Catppuccin Surface0 */
+        --border-strong: #45475a; /* Catppuccin Surface1 */
+        --primary: #cba6f7;   /* Catppuccin Mauve */
+        --primary-fg: #11111b;/* Catppuccin Crust */
+        --primary-soft: rgba(203, 166, 247, 0.14);
+        --primary-soft-text: #d6bcfa;
+        --accent: #f38ba8;    /* Catppuccin Red */
+        --amber: #f9e2af;     /* Catppuccin Yellow */
+        --green: #a6e3a1;     /* Catppuccin Green */
+        --green-soft: rgba(166, 227, 161, 0.14);
+        --shadow: 0 2px 6px rgba(10, 10, 18, 0.45);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #11111b;          /* Catppuccin Crust */
+      --card: #1e1e2e;        /* Catppuccin Base */
+      --card-2: #28293d;      /* Catppuccin Surface0+ */
+      --text: #cdd6f4;        /* Catppuccin Text */
+      --muted: #a6adc8;       /* Catppuccin Subtext0 */
+      --border: #313244;      /* Catppuccin Surface0 */
+      --border-strong: #45475a; /* Catppuccin Surface1 */
+      --primary: #cba6f7;     /* Catppuccin Mauve */
+      --primary-fg: #11111b;  /* Catppuccin Crust */
+      --primary-soft: rgba(203, 166, 247, 0.14);
+      --primary-soft-text: #d6bcfa;
+      --accent: #f38ba8;      /* Catppuccin Red */
+      --amber: #f9e2af;       /* Catppuccin Yellow */
+      --green: #a6e3a1;       /* Catppuccin Green */
+      --green-soft: rgba(166, 227, 161, 0.14);
+      --shadow: 0 2px 6px rgba(10, 10, 18, 0.45);
+    }
+    .theme-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-strong);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 40px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 17px;
+      margin: 0;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card h3 {
+      font-size: 14px;
+      margin: 12px 0 6px 0;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      border: 1px solid var(--border-strong);
+    }
+    .badge.ok {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .badge.warn {
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--amber);
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 6px 10px;
+      font-size: 14px;
+    }
+    .kv .k { color: var(--muted); font-weight: 600; }
+    .code-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      letter-spacing: 0.5px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      border: 1px solid var(--border-strong);
+    }
+    .map-btn.solid {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .timeline {
+      position: relative;
+      padding-left: 16px;
+      border-left: 2px solid var(--border);
+      margin-left: 6px;
+    }
+    .item {
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .item:last-child { padding-bottom: 0; }
+    .item::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--card);
+    }
+    .item.food::before { background: var(--accent); }
+    .item.booked::before { background: var(--green); }
+    .time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+    .item.food .time { color: var(--accent); }
+    .item.booked .time { color: var(--green); }
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .item-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .item-desc ul {
+      margin: 4px 0 0 0;
+      padding-left: 18px;
+    }
+    .item-desc li { margin-bottom: 4px; }
+    .note-box {
+      font-size: 13px;
+      background: var(--card-2);
+      border-left: 3px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 480px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--card-2);
+    }
+    /* Day 3 interactive SVG map */
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .map-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--card-2);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .map-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .svg-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-2);
+      overflow: hidden;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 6px 0 10px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .swatch { width: 14px; height: 3px; display: inline-block; border-radius: 2px; }
+    .stop-detail {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: var(--card-2);
+      font-size: 13px;
+    }
+    .stop-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 8px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .stop-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .stop-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-row">
+      <div>
+        <h1>2026 大阪・京都・奈良 五天四夜</h1>
+        <div class="subtitle">12/12 (六) ～ 12/16 (三)｜離線手機隨身版</div>
+      </div>
+      <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="切換淺色或深色">🌙 深色</button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" onclick="showTab('overview', this)">總覽・訂位</button>
+      <button class="tab" onclick="showTab('day1', this)">D1 12/12</button>
+      <button class="tab" onclick="showTab('day2', this)">D2 奈良</button>
+      <button class="tab" onclick="showTab('day3', this)">D3 京都</button>
+      <button class="tab" onclick="showTab('day4', this)">D4 購物</button>
+      <button class="tab" onclick="showTab('day5', this)">D5 返台</button>
+      <button class="tab" onclick="showTab('transit', this)">交通票價</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="overview" class="panel active">
+      <div class="card">
+        <h2>已確認訂位快查 <span class="badge ok">4 筆已訂</span></h2>
+        <div class="note-box" style="margin-bottom:10px;">12/13（日）18:00 目前保有 3 筆訂位，出發前請選定 1 家並提前取消另外 2 筆。</div>
+        <div style="padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;">1. 國產牛燒肉 あぶりや 阪急梅田店（17F・Day 2 主方案）</div>
+          <div style="font-size:13.5px; color:var(--muted); margin-top:2px;">
+            Day 2｜12/13（日）<strong>18:00</strong>｜2 名｜僅預約座位｜遲到 15 分視同取消<br />
+            預約編號：<span class="code-pill">詳見 PDF</span>｜電話：06-6359-1129<br />
+            大阪市北區芝田 1-1-4 阪急總站大樓 17F（梅田北改札走 4 分）
+          </div>
+          <div class="btn-row">
+            <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E9%98%AA%E6%80%A5%E6%A2%85%E7%94%B0%E5%BA%97">Google Maps ↗</a>
+          </div>
+        </div>
+        <div style="padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;">2. 國產牛燒肉 あぶりや 千日前店（4F・Day 2 備案 A）</div>
+          <div style="font-size:13.5px; color:var(--muted); margin-top:2px;">
+            Day 2｜12/13（日）<strong>18:00</strong>｜2 名｜僅預約座位｜遲到 15 分視同取消<br />
+            預約編號：<span class="code-pill">詳見 PDF</span>｜電話：06-6647-1757<br />
+            大阪市中央區難波 3-4-16 ECS 第 32 大樓 4F（18 號出口走 2～3 分）
+          </div>
+          <div class="btn-row">
+            <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97">Google Maps ↗</a>
+          </div>
+        </div>
+        <div style="padding-bottom:10px; margin-bottom:10px; border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;">3. すきやき・しゃぶしゃぶ 大牧場 千日前店（5F・Day 2 備案 B）</div>
+          <div style="font-size:13.5px; color:var(--muted); margin-top:2px;">
+            Day 2｜12/13（日）<strong>18:00</strong>｜2 名｜樂天ぐるなび預訂<br />
+            訂位代號：<span class="code-pill">詳見 PDF</span><br />
+            大阪市中央區難波 3-4-16 ECS 第 32 大樓 5F（與備案 A 同棟樓上）
+          </div>
+          <div class="btn-row">
+            <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E3%82%84%E3%81%8D%E3%83%BB%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6+%E5%A4%A7%E7%89%A7%E5%A0%B4+%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97">Google Maps ↗</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700;">4. 焼肉侘び寂び 法善寺横丁本店（Day 4 晚餐）</div>
+          <div style="font-size:13.5px; color:var(--muted); margin-top:4px;">
+            Day 4｜12/15（二）<strong>17:30</strong>｜2 名｜テーブル（桌席）<br />
+            預約編號：<span class="code-pill">詳見 PDF</span><br />
+            大阪市中央區難波 1-1-5（難波站步行 3～5 分）
+          </div>
+          <div class="btn-row">
+            <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E4%BE%98%E3%81%B3%E5%AF%82%E3%81%B3+%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81%E6%9C%AC%E5%BA%97">Google Maps ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>航班與住宿</h2>
+        <div class="kv">
+          <div class="k">去程航班</div>
+          <div>12/12（六）長榮 <strong>BR132</strong>｜08:20 TPE ➔ 11:55 KIX</div>
+          <div class="k">回程航班</div>
+          <div>12/16（三）長榮 <strong>BR129</strong>｜18:10 KIX ➔ 20:25 TPE</div>
+          <div class="k">住宿飯店</div>
+          <div><strong>大阪御堂筋皇家花園 ICONIC 酒店</strong>（大廳 15F）<br /><span style="font-size:13px; color:var(--muted);">大阪市中央區平野町 4-2-3｜淀屋橋站 13 號出口（有電梯）走 3 分；本町站 2 號出口走 4 分</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/search/?api=1&query=The+Royal+Park+Hotel+Iconic+Osaka+Midosuji">導航回飯店 ↗</a>
+          <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%98%AA+%E6%B7%80%E5%B1%8B%E6%A9%8B%E9%A7%85">京阪淀屋橋站 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>12 月實用提醒</h2>
+        <div class="item-desc">
+          <ul>
+            <li><strong>氣溫 5°C～12°C</strong>：室外偏乾冷、電車和商場暖氣很強，採洋蔥式穿搭＋圍巾手套＋好走球鞋，隨身帶護唇膏與護手霜。</li>
+            <li><strong>日落時間約 16:48</strong>：17:20 前全黑，戶外拍照重點放在 09:00～15:30。</li>
+            <li><strong>入境與免稅</strong>：先填 Visit Japan Web 存 QR Code 截圖；逛街帶實體護照，單店未稅滿 ¥5,000 免稅，消耗品密封袋離境前不可拆。</li>
+            <li><strong>中之島光雕（12/11～12/25 免費）</strong>：中央公會堂外牆光雕 17:30～21:30（每 12 分一場，<strong>最後一場 21:20</strong>）；聖誕市集至 22:00。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 1 -->
+    <section id="day1" class="panel">
+      <div class="note-box">抵達大阪 ➔ 心齋橋・道頓堀逛街 0.5 天 ➔ 晚餐大阪燒 ➔ 御堂筋彩燈</div>
+      <div class="card">
+        <h2>Day 1｜12/12（六）</h2>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">11:55 抵達 KIX</div>
+            <div class="item-title">入境與領行李（抓 60～75 分）</div>
+            <p class="item-desc">第一航廈入境後往南海電鐵月台移動。</p>
+          </div>
+          <div class="item">
+            <div class="time">13:15 ➔ 14:45</div>
+            <div class="item-title">南海電鐵 ➔ 轉御堂筋線 ➔ 飯店 Check-in</div>
+            <div class="item-desc">
+              <ul>
+                <li>南海特急 Rapi:t（線上票 ¥1,410，34～39 分）或空港急行（¥970，43～45 分）至南海難波。</li>
+                <li>轉御堂筋線往千里中央／新大阪方向搭 2 站到「淀屋橋」（¥190），13 號出口搭電梯步行 3 分至飯店 15F 辦入住。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">15:45 ～ 19:00</div>
+            <div class="item-title">心齋橋逛街（市區購物 0.5 天）</div>
+            <div class="item-desc">
+              御堂筋線淀屋橋 ➔ 心齋橋（1 站，¥190）：
+              <ul>
+                <li>心齋橋 PARCO（吉卜力、寶可夢中心 DX、選物店）</li>
+                <li>大丸百貨心齋橋店（連通 PARCO，美妝精品集中退稅）</li>
+                <li>心齋橋筋商店街（有遮雨棚，GU、UNIQLO、藥妝比價）</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%BF%83%E6%96%8E%E6%A9%8BPARCO">心齋橋 PARCO ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E9%81%93%E9%A0%93%E5%A0%80+%E3%82%B0%E3%83%AA%E3%82%B3%E3%82%B5%E3%82%A4%E3%83%B3">固力果招牌 ↗</a>
+            </div>
+          </div>
+          <div class="item food">
+            <div class="time">19:00 ～ 21:00</div>
+            <div class="item-title">晚餐：大阪燒（道頓堀／千日前三選一）</div>
+            <div class="item-desc">
+              <ul>
+                <li><strong>味乃家 本店</strong>（11:00～22:00，週一休）：高麗菜足、鬆軟；可用 TableCheck 買 FastPass 省排隊。</li>
+                <li><strong>福太郎 本店</strong>（週六 12:00～23:30，無休）：蔥燒與大阪燒皆有名，現場登記。</li>
+                <li><strong>美津の</strong>（11:00～22:00，不定休）：100% 山藥泥山芋燒，僅現場排隊。</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E4%B9%83%E5%AE%B6+%E6%9C%AC%E5%BA%97+%E5%A4%A7%E9%98%AA">味乃家 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97+%E5%8D%83%E6%97%A5%E5%89%8D">福太郎 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E6%B4%A5%E3%81%AE+%E9%81%93%E9%A0%93%E5%A0%80">美津の ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">21:00 ～ 21:50</div>
+            <div class="item-title">御堂筋彩燈散步回飯店（走西側人行道最順）</div>
+            <div class="item-desc">
+              17:00～01:00 點燈（北御堂互動光影至 <strong>23:00</strong>），飯店與北御堂都在御堂筋西側，往北走免反覆過馬路：
+              <ul>
+                <li><strong>走法 A（精華輕鬆版）</strong>：心齋橋 ➔ 北御堂互動光影 ➔ 香檳金區回飯店（約 1.4～1.6 km，邊走邊拍 30～35 分）。</li>
+                <li><strong>走法 B（完整散步版）</strong>：道頓堀直接往北走回飯店，免搭地鐵省 ¥190，一次看水都藍、繽紛混色、北御堂與香檳金（約 2.2～2.5 km，45～50 分）。</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=%E5%BF%83%E6%96%8E%E6%A9%8B%E9%A7%85&destination=The+Royal+Park+Hotel+Iconic+Osaka+Midosuji&waypoints=%E6%9C%AC%E9%A1%98%E5%AF%BA%E6%B4%A5%E6%9D%91%E5%88%A5%E9%99%A2+%E5%8C%97%E5%BE%A1%E5%A0%82&travelmode=walking">走法 A：心齋橋➔飯店 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=%E9%81%93%E9%A0%93%E5%A0%80&destination=The+Royal+Park+Hotel+Iconic+Osaka+Midosuji&waypoints=%E5%BF%83%E6%96%8E%E6%A9%8B%E9%A7%85%7C%E6%9C%AC%E9%A1%98%E5%AF%BA%E6%B4%A5%E6%9D%91%E5%88%A5%E9%99%A2+%E5%8C%97%E5%BE%A1%E5%A0%82&travelmode=walking">走法 B：道頓堀➔飯店 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2 -->
+    <section id="day2" class="panel">
+      <div class="note-box">奈良一日遊 ➔ 不回飯店直奔梅田 ➔ 18:00 燒肉（已訂）➔ 20:15 中之島光雕</div>
+      <div class="card">
+        <h2>Day 2｜12/13（日）</h2>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">08:45 出發</div>
+            <div class="item-title">淀屋橋 ➔ 難波 ➔ 近鐵奈良</div>
+            <p class="item-desc">御堂筋線到難波（¥190）轉近鐵「大阪難波站」，搭快速急行約 35～37 分直達「近鐵奈良」（¥680）。</p>
+          </div>
+          <div class="item">
+            <div class="time">10:00 ～ 11:45</div>
+            <div class="item-title">奈良公園餵鹿・東大寺</div>
+            <p class="item-desc">出站步行約 5 分即可見鹿（鹿仙貝 ¥200），參觀東大寺南大門與大佛殿；體力好可多走 5～8 分上二月堂看全景。</p>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E5%A4%A7%E5%AF%BA+%E5%A4%A7%E4%BB%8F%E6%AE%BF">東大寺 ↗</a>
+            </div>
+          </div>
+          <div class="item food">
+            <div class="time">12:00 ～ 13:30</div>
+            <div class="item-title">奈良午餐首選：とんかつ清善（炸豬排）</div>
+            <div class="item-desc">
+              <ul>
+                <li><strong>とんかつ清善</strong>（本子守町 5-1，近鐵奈良走 5 分；週日 11:00～17:00，L.O. 16:30，不定休）：東京必比登「Fry 家」監製，推熟成里肌、炸雞柳、綜合炸物。</li>
+                <li><strong>備案 1｜とんかつ がんこ 奈良店（頑固豬排）</strong>：東向商店街內（走 4～5 分，11:00～21:15），支援 EPARK 線上抽號。</li>
+                <li><strong>備案 2｜すき焼きと牛まぶし ももしき</strong>：東向商店街入口 2F（走 4 分，11:00～22:00 無休），Tabelog 百名店大和牛壽喜燒。</li>
+                <li>順路點心：中谷堂艾草麻糬、大佛布丁（站內有分店）。</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E6%B8%85%E5%96%84+%E5%A5%88%E8%89%AF">とんかつ清善 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%8C%E3%82%93%E3%81%93+%E5%A5%88%E8%89%AF%E5%BA%97">頑固豬排 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E7%84%BC%E3%81%8D%E3%81%A8%E7%89%9B%E3%81%BE%E3%81%B6%E3%81%97+%E3%82%82%E3%82%82%E3%81%97%E3%81%8D">ももしき ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">13:45 ～ 16:15</div>
+            <div class="item-title">春日大社・奈良町（16:25～16:35 回車站）</div>
+            <p class="item-desc">走石燈籠參道逛春日大社，接著漫步奈良町喝茶。<strong>16:25～16:35 抵達近鐵奈良站</strong>搭車回大阪難波（¥680）轉御堂筋線直上梅田（¥240，全程含走到餐廳抓 75～85 分）。</p>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E6%98%A5%E6%97%A5%E5%A4%A7%E7%A4%BE">春日大社 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E9%89%84%E5%A5%88%E8%89%AF%E9%A7%85">近鐵奈良站 ↗</a>
+            </div>
+          </div>
+          <div class="item booked">
+            <div class="time">18:00 ～ 20:00【主方案・已預約】</div>
+            <div class="item-title">晚餐：國產牛燒肉 あぶりや 阪急梅田店（17F）</div>
+            <p class="item-desc">2 名・僅預約座位（編號詳見 PDF，電話 06-6359-1129）；阪急總站大樓 17F（御堂筋線梅田北改札走 4 分搭電梯），<strong>遲到超過 15 分視同取消</strong>。</p>
+            <div class="btn-row">
+              <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E9%98%AA%E6%80%A5%E6%A2%85%E7%94%B0%E5%BA%97">あぶりや 阪急梅田店 ↗</a>
+            </div>
+          </div>
+          <div class="item booked">
+            <div class="time">18:00 ～ 20:00【備案 A／B 皆已預約・難波免轉車】</div>
+            <div class="item-title">難波同棟備案（ECS 第 32 大樓 4F／5F，12/13 三選一記得取消另兩筆）</div>
+            <div class="item-desc">
+              <ul>
+                <li><strong>備案 A｜あぶりや 千日前店（4F）</strong>：2 名・僅預約座位（編號詳見 PDF，電話 06-6647-1757），<strong>遲到 15 分視同取消</strong>。</li>
+                <li><strong>備案 B｜すきやき・しゃぶしゃぶ 大牧場（5F）</strong>：2 名・樂天ぐるなび預訂（代號詳見 PDF），壽喜燒・涮涮鍋吃到飽（11:00～23:00）。</li>
+                <li><strong>免轉車動線</strong>：近鐵奈良直達大阪難波（¥680）由 <strong>18 號出口走 2～3 分</strong>即達（全程抓 45～55 分，可在奈良多待 30 分，16:55～17:05 回車站即可）。</li>
+                <li><strong>餐後接點燈</strong>：難波搭御堂筋線往北 2 站回淀屋橋（¥190）接中之島光雕，Day 2 交通費省 ¥240（降為 ¥1,740）。</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B6%E3%82%8A%E3%82%84+%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97">あぶりや 千日前 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%8D%E3%82%84%E3%81%8D%E3%83%BB%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6+%E5%A4%A7%E7%89%A7%E5%A0%B4+%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97">大牧場 千日前 ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">20:15 ～ 21:30</div>
+            <div class="item-title">中之島「OSAKA 光之文藝復興 2026」</div>
+            <p class="item-desc">主方案從梅田往南 1 站、或備案從難波往北 2 站回淀屋橋（皆 ¥190），往北走 3～5 分即達。避開人潮看中央公會堂光雕（<strong>最後一場 21:20</strong>）與聖誕市集（至 22:00），看完步行 5～8 分回飯店。</p>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%85%AC%E4%BC%9A%E5%A0%82">大阪市中央公會堂 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3 -->
+    <section id="day3" class="panel">
+      <div class="note-box">全程搭京阪電車（不經京都車站）｜景點純步行約 5.0～5.6 km（含逛街約 6.0～7.0 km／11,000～14,000 步），下午一路下坡。</div>
+
+      <!-- Interactive Offline Map Card -->
+      <div class="card">
+        <h2>京都路線互動地圖 <span class="badge">離線可用</span></h2>
+        <div class="map-controls">
+          <button id="m-full" class="map-tab active" onclick="setMapView('full')">全天動線（伏見➔河原町➔祇園四條）</button>
+          <button id="m-higa" class="map-tab" onclick="setMapView('higashiyama')">下午＋晚餐放大（清水寺➔8F）</button>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#0ea5e9"></i>京阪電車</span>
+          <span><i class="swatch" style="background:#f59e0b"></i>計程車省上坡</span>
+          <span><i class="swatch" style="background:#ef4444"></i>步行段</span>
+          <span><i class="swatch" style="background:#10b981"></i>晚餐／回車站</span>
+        </div>
+        <div class="svg-box">
+          <svg id="day3-svg" viewBox="0 0 460 320" style="width:100%; height:auto; display:block;"></svg>
+        </div>
+        <div id="day3-pills" class="stop-pills"></div>
+        <div id="day3-detail" class="stop-detail"></div>
+        <div class="btn-row">
+          <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B8%85%E6%B0%B4%E5%AF%BA&destination=%E4%BA%AC%E9%98%AA+%E7%A5%87%E5%9C%92%E5%9B%9B%E6%9D%A1%E9%A7%85&waypoints=%E7%94%A3%E5%AF%A7%E5%9D%82%7C%E4%BA%8C%E5%AF%A7%E5%9D%82%7C%E6%B3%95%E8%A6%B3%E5%AF%BA+%E5%85%AB%E5%9D%82%E3%81%AE%E5%A1%94%7C%E3%81%AD%E3%81%AD%E3%81%AE%E9%81%93%7C%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE%7C%E8%8A%B1%E8%A6%8B%E5%B0%8F%E8%B7%AF%E9%80%9A%7C%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3&travelmode=walking">Google Maps 下午＋晚餐步行 ↗</a>
+          <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E9%A7%85&destination=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE+%E5%A5%A5%E7%A4%BE%E5%A5%89%E6%8B%9D%E6%89%80&waypoints=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE&travelmode=walking">上午伏見稻荷 ↗</a>
+          <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=%E4%BA%AC%E9%98%AA+%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E9%A7%85&destination=%E4%BA%AC%E9%98%AA+%E7%A5%87%E5%9C%92%E5%9B%9B%E6%9D%A1%E9%A7%85&waypoints=%E4%BC%8F%E8%A6%8B%E7%A8%B2%E8%8D%B7%E5%A4%A7%E7%A4%BE%7C%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1%E9%A7%85%7C%E6%B8%85%E6%B0%B4%E5%AF%BA%7C%E7%94%A3%E5%AF%A7%E5%9D%82%7C%E4%BA%8C%E5%AF%A7%E5%9D%82%7C%E5%85%AB%E5%9D%82%E7%A5%9E%E7%A4%BE%7C%E8%8A%B1%E8%A6%8B%E5%B0%8F%E8%B7%AF%E9%80%9A%7C%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3&travelmode=walking">全日標點總覽 ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Day 3｜12/14（一）詳細行程</h2>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">07:45 出發</div>
+            <div class="item-title">京阪淀屋橋 ➔ 丹波橋轉乘 ➔ 伏見稻荷</div>
+            <p class="item-desc">步行 4 分至京阪淀屋橋（起點站易有位），搭特急至丹波橋（42 分）同月台轉準急／普通至伏見稻荷（6 分），一票到底 ¥480。</p>
+          </div>
+          <div class="item">
+            <div class="time">08:45 ～ 10:30</div>
+            <div class="item-title">伏見稻荷大社（來回步行約 1.8～2.2 km）</div>
+            <p class="item-desc">拍千本鳥居走到「奧社奉拜所」後再往上多走 5～10 分即折返，不爬完整座山。</p>
+          </div>
+          <div class="item">
+            <div class="time">10:40 ～ 11:10</div>
+            <div class="item-title">伏見稻荷 ➔ 清水五條 ➔ 計程車上清水寺</div>
+            <p class="item-desc">京阪搭 3 站到清水五條（6 分，¥240），出站直接搭計程車到清水寺入口（5～8 分，約 ¥1,000～¥1,200／車），省下 1.4 km 上坡。</p>
+          </div>
+          <div class="item">
+            <div class="time">11:15 ～ 13:00</div>
+            <div class="item-title">清水寺參拜（境內約 0.8 km）</div>
+            <p class="item-desc">06:00～18:00，門票 ¥500（12 月無夜間參拜）。逛仁王門、三重塔、清水舞台、本堂、音羽瀑布。</p>
+          </div>
+          <div class="item">
+            <div class="time">13:00 ～ 16:15</div>
+            <div class="item-title">三年坂・二年坂 ➔ 八坂之塔 ➔ 八坂神社（約 1.4 km 下坡）</div>
+            <p class="item-desc">清水坂／二三年坂用午餐，順逛星巴克二寧坂茶屋、生八橋與抹茶甜點，經八坂之塔與寧寧之道到八坂神社。</p>
+          </div>
+          <div class="item food">
+            <div class="time">16:30 ～ 19:45</div>
+            <div class="item-title">花見小路・祇園 ➔ 京都河原町ガーデン 8F 晚餐</div>
+            <div class="item-desc">
+              16:48 日落後逛花見小路拍點燈（走 0.3 km），接著往西過四條大橋走 5～6 分（0.5 km）至「京都河原町ガーデン 8F」，免預約現場挑：
+              <ul>
+                <li><strong>もりもり寿し 四条河原町店</strong>（迴轉壽司｜週一晚間 17:00～21:30，最終入店 20:40）：金澤高質感迴轉壽司，喉黑魚、北陸鮮魚水準高，現場抽號候位。</li>
+                <li><strong>うなぎ・ひつまぶし 炭櫓 京都四条河原町店</strong>（鰻魚飯｜晚間 17:00～21:00，L.O. 20:30）：滋賀近江八幡名店，正統關西風炭火直烤，席次約 50 席免預約（售完提早收）。</li>
+                <li><strong>同層 8F 彈性備選</strong>：カジュアル天ぷら 圓堂（百年天婦羅名店分店）、美濃吉（京懷石老店）。</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3">京都河原町ガーデン 8F ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E3%82%82%E3%82%8A%E3%82%82%E3%82%8A%E5%AF%BF%E3%81%97+%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97">もりもり寿し ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E6%AB%93+%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97">炭櫓 ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">20:00 ～ 21:00</div>
+            <div class="item-title">步行 3～4 分回京阪祇園四條 ➔ 特急直達淀屋橋</div>
+            <p class="item-desc">從商場過橋步行約 0.25～0.3 km 至京阪「祇園四條站」，搭特急約 50 分免轉車直達淀屋橋（¥490；可加 ¥500 搭 Premium Car），出站走 3 分回飯店。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Day 3 步行距離明細</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>區段</th><th>方式</th><th>步行距離</th><th>純步行</th></tr></thead>
+            <tbody>
+              <tr><td>1. 伏見稻荷站 ⇄ 奧社奉拜所折返</td><td>步行</td><td>1.8～2.2 km</td><td>約 30 分</td></tr>
+              <tr><td>2. 伏見稻荷 ➔ 清水五條 ➔ 清水寺</td><td>京阪＋計程車</td><td>0 km（省 1.4 km）</td><td>搭車 12～14 分</td></tr>
+              <tr><td>3. 清水寺境內繞行</td><td>步行</td><td>0.7～0.9 km</td><td>約 15 分</td></tr>
+              <tr><td>4. 清水寺 ➔ 三年坂・二年坂・八坂之塔</td><td>下坡步行</td><td>0.7 km</td><td>10～12 分</td></tr>
+              <tr><td>5. 二年坂 ➔ 寧寧之道 ➔ 八坂神社</td><td>平路緩下坡</td><td>0.7 km</td><td>10～12 分</td></tr>
+              <tr><td>6. 八坂神社 ➔ 花見小路</td><td>平路</td><td>0.3 km</td><td>約 5 分</td></tr>
+              <tr><td>7. 花見小路 ➔ 京都河原町ガーデン 8F</td><td>過橋平路</td><td>0.5 km</td><td>5～6 分</td></tr>
+              <tr><td>8. 京都河原町ガーデン ➔ 京阪祇園四條</td><td>過橋平路</td><td>0.25～0.3 km</td><td>3～4 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4 -->
+    <section id="day4" class="panel">
+      <div class="note-box">週二平日好退稅：上午梅田百貨 ➔ 回飯店放戰利品 ➔ 17:30 法善寺燒肉（已訂）➔ 晚間南區補貨</div>
+      <div class="card">
+        <h2>Day 4｜12/15（二）</h2>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">09:30 ～ 10:00</div>
+            <div class="item-title">早餐後搭 1 站至梅田（¥190）</div>
+            <p class="item-desc">淀屋橋周邊咖啡廳／超商吃早餐，御堂筋線往北 1 站到梅田。</p>
+          </div>
+          <div class="item">
+            <div class="time">10:00 ～ 15:15</div>
+            <div class="item-title">北區梅田百貨戰區</div>
+            <div class="item-desc">
+              <ul>
+                <li><strong>阪急百貨梅田總店</strong>：精品美妝、B1 甜點伴手禮（Bâton d'or、Échiré 等）。</li>
+                <li><strong>LUCUA / LUCUA 1100</strong>：流行服飾、9F 蔦屋書店、B2 BALCHIKA 午餐。</li>
+                <li><strong>大丸梅田店</strong>：13F Nintendo OSAKA、寶可夢中心、JUMP SHOP。</li>
+                <li><strong>Yodobashi 梅田（LINKS UMEDA）</strong>：電器、吹風機、相機、免稅藥妝與大型 UNIQLO。</li>
+              </ul>
+            </div>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E9%98%AA%E6%80%A5%E3%81%86%E3%82%81%E3%81%A0%E6%9C%AC%E5%BA%97">阪急梅田 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97">大丸梅田 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=LINKS+UMEDA">Yodobashi ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">15:15 ～ 16:50</div>
+            <div class="item-title">回淀屋橋飯店放戰利品並休息</div>
+            <p class="item-desc">梅田搭 1 站回淀屋橋（¥190），整理戰利品小歇後，約 16:50 搭御堂筋線往南 2 站到「難波」（¥190）。</p>
+          </div>
+          <div class="item booked">
+            <div class="time">17:30 ～ 19:15【已預約】</div>
+            <div class="item-title">晚餐：焼肉侘び寂び 法善寺横丁本店</div>
+            <p class="item-desc">預約編號 <span class="code-pill">詳見 PDF</span>｜2 名｜テーブル桌席。難波 1-1-5（難波站步行 3～5 分），建議 17:20～17:25 抵達。</p>
+            <div class="btn-row">
+              <a class="map-btn solid" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%E4%BE%98%E3%81%B3%E5%AF%82%E3%81%B3+%E6%B3%95%E5%96%84%E5%AF%BA%E6%A8%AA%E4%B8%81%E6%9C%AC%E5%BA%97">焼肉侘び寂び ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">19:15 ～ 21:00</div>
+            <div class="item-title">南區最後補貨</div>
+            <div class="item-desc">
+              <ul>
+                <li>道頓堀／心齋橋藥妝店或唐吉訶德（開至深夜）；</li>
+                <li>或難波 Parks／難波 City／Bic Camera 難波店（開至 21:00）。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">21:15</div>
+            <div class="item-title">回飯店整理行李秤重（難波 ➔ 淀屋橋 ¥190）</div>
+            <p class="item-desc">確認免稅密封袋未拆、確認託運行李重量。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5 -->
+    <section id="day5" class="panel">
+      <div class="note-box">回程 BR129 18:10 起飛，建議 15:10～15:30 抵關西機場第一航廈；市區出發最晚約 13:30 離開飯店。</div>
+      <div class="card">
+        <h2>Day 5｜12/16（三）上午三選一</h2>
+        <div class="timeline">
+          <div class="item">
+            <div class="time">方案 A｜09:30 ～ 13:15</div>
+            <div class="item-title">北濱河岸咖啡 ＋ 最後補貨</div>
+            <p class="item-desc">10:00 退房寄放行李，走 8 分到北濱（Moto Coffee / Northshore）喝咖啡看河景，視需要補買漏掉藥妝，13:15 回飯店拿行李出發去機場。</p>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=MOTO+COFFEE+%E5%8C%97%E6%B5%9C">Moto Coffee ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">方案 B｜09:30 ～ 13:15</div>
+            <div class="item-title">大阪城公園 或 市場早午餐</div>
+            <p class="item-desc">本町站搭中央線 3 站到谷町四丁目看大阪城天守閣；或去木津卸売市場／黑門市場吃海鮮丼與草莓，13:15 回飯店拿行李去機場。</p>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%9F%8E%E5%85%AC%E5%9C%92">大阪城公園 ↗</a>
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%B4%A5%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4">木津市場 ↗</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="time">方案 C｜09:30 ～ 14:45</div>
+            <div class="item-title">臨空城 Outlet（Rinku Premium Outlets）</div>
+            <p class="item-desc">09:30 退房拖行李，難波搭南海空港急行至臨空城（¥820，37～40 分），寄放行李逛到 14:30，14:45 搭 1 站南海電車直達關西機場（¥370，5 分）。</p>
+            <div class="btn-row">
+              <a class="map-btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Rinku+Premium+Outlets">臨空城 Outlet ↗</a>
+            </div>
+          </div>
+          <div class="item booked">
+            <div class="time">15:15 ➔ 18:10 起飛</div>
+            <div class="item-title">關西機場第一航廈報到返台</div>
+            <p class="item-desc">辦理長榮 BR129 報到托運、免稅店補伴手禮（Royce、白色戀人等），18:10 起飛、20:25 抵達桃園機場。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSIT -->
+    <section id="transit" class="panel">
+      <div class="card">
+        <h2>票券總原則（2026 最新票價）</h2>
+        <div class="item-desc">
+          <ul>
+            <li><strong>全程刷 ICOCA／Suica 為主</strong>（iPhone 錢包可直接加卡感應），不需買 JR Pass、大阪周遊卡，也<strong>免買大阪地鐵一日券</strong>（Day 2 地鐵 3 趟 ¥620 與假日券同價；Day 4 搭 4 趟 ¥760 比平日券便宜）。</li>
+            <li><strong>南海特急 Rapi:t 線上先買電子票約 ¥1,410</strong>（現場 ¥1,560，上車補特急券加收 ¥300）；不趕時間刷 IC 卡搭空港急行 ¥970。</li>
+            <li><strong>五天鐵路＋地鐵總計</strong>：每人約 <strong>¥7,310 ～ ¥7,910</strong>（若 Day 1 搭急行最低約 ¥6,870）＋ Day 3 清水寺計程車約 ¥1,000～¥1,200／車平攤。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>每日交通與預抓等車明細</h2>
+        <h3>Day 1｜12/12（六）小計 ¥1,980（急行 ¥1,540）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路段</th><th>工具</th><th>票價</th><th>等車＋轉乘</th><th>總耗時</th></tr></thead>
+            <tbody>
+              <tr><td>KIX ➔ 南海難波</td><td>Rapi:t / 急行</td><td>¥1,410 / ¥970</td><td>抓 15～20 分</td><td>50～60 分</td></tr>
+              <tr><td>難波 ➔ 淀屋橋</td><td>御堂筋線 2 站</td><td>¥190</td><td>轉乘+等車 10～13 分</td><td>15～18 分</td></tr>
+              <tr><td>淀屋橋 ➔ 心齋橋</td><td>御堂筋線 1 站</td><td>¥190</td><td>抓 5～8 分</td><td>10～12 分</td></tr>
+              <tr><td>難波 ➔ 淀屋橋</td><td>御堂筋線 2 站</td><td>¥190</td><td>晚間抓 6～10 分</td><td>12～15 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Day 2｜12/13（日）小計 ¥1,980（備案大牧場 ¥1,740）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路段</th><th>工具</th><th>票價</th><th>等車＋轉乘</th><th>總耗時</th></tr></thead>
+            <tbody>
+              <tr><td>淀屋橋 ➔ 難波</td><td>御堂筋線 2 站</td><td>¥190</td><td>抓 5～8 分</td><td>10～13 分</td></tr>
+              <tr><td>大阪難波 ➔ 近鐵奈良</td><td>近鐵快速急行</td><td>¥680</td><td>步行+等車 15～20 分</td><td>50～57 分</td></tr>
+              <tr><td>近鐵奈良 ➔ 大阪難波</td><td>近鐵快速急行</td><td>¥680</td><td>抓 8～15 分</td><td>43～56 分</td></tr>
+              <tr><td>難波 ➔ 梅田（不回飯店）</td><td>御堂筋線 4 站</td><td>¥240</td><td>轉乘+等車 10～14 分</td><td>18～23 分（含走到店 26～35 分）</td></tr>
+              <tr><td>梅田 ➔ 淀屋橋</td><td>御堂筋線 1 站</td><td>¥190</td><td>晚間抓 6～10 分</td><td>9～13 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Day 3｜12/14（一）小計 ¥1,210 ＋ 計程車</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路段</th><th>工具</th><th>票價</th><th>等車＋轉乘</th><th>總耗時</th></tr></thead>
+            <tbody>
+              <tr><td>淀屋橋 ➔ 丹波橋 ➔ 伏見稻荷</td><td>京阪特急轉準急</td><td>¥480</td><td>等車+同月台轉乘 11～22 分</td><td>60～70 分</td></tr>
+              <tr><td>伏見稻荷 ➔ 清水五條</td><td>京阪準急/普通</td><td>¥240</td><td>抓 6～12 分</td><td>12～18 分</td></tr>
+              <tr><td>清水五條 ➔ 清水寺入口</td><td>計程車</td><td>約 ¥1,000～1,200/車</td><td>叫車抓 5～10 分</td><td>10～18 分</td></tr>
+              <tr><td>祇園四條 ➔ 淀屋橋</td><td>京阪特急直達</td><td>¥490</td><td>抓 6～12 分</td><td>56～62 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Day 4｜12/15（二）小計 ¥760</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路段</th><th>工具</th><th>票價</th><th>等車＋轉乘</th><th>總耗時</th></tr></thead>
+            <tbody>
+              <tr><td>淀屋橋 ⇄ 梅田（來回）</td><td>御堂筋線 1 站×2</td><td>¥380</td><td>單趟抓 4～6 分</td><td>單趟 7～9 分</td></tr>
+              <tr><td>淀屋橋 ⇄ 難波（來回）</td><td>御堂筋線 2 站×2</td><td>¥380</td><td>單趟抓 4～8 分</td><td>單趟 8～13 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Day 5｜12/16（三）小計 ¥1,380 ～ ¥1,980</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路段</th><th>工具</th><th>票價</th><th>等車＋轉乘</th><th>總耗時</th></tr></thead>
+            <tbody>
+              <tr><td>方案 A/B 往機場</td><td>御堂筋線＋Rapi:t</td><td>¥190 + ¥1,410</td><td>轉乘+等車 25～34 分</td><td>65～80 分</td></tr>
+              <tr><td>方案 C 往臨空城 ➔ KIX</td><td>御堂筋＋南海急行</td><td>¥190 + ¥820 + ¥370</td><td>轉乘+等車 20～29 分</td><td>臨空城 65～75 分 / 機場 12～16 分</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function initTheme() {
+      const saved = localStorage.getItem('trip-slate-theme');
+      const preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const mode = saved || (preferDark ? 'dark' : 'light');
+      applyTheme(mode);
+    }
+    function applyTheme(mode) {
+      document.documentElement.setAttribute('data-theme', mode);
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = mode === 'dark' ? '☀ 淺色' : '🌙 深色';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('trip-slate-theme', next);
+      applyTheme(next);
+    }
+    initTheme();
+
+    function showTab(id, el) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Day 3 interactive SVG map (offline, real coordinates, 9 stops with zero-overlap labels)
+    const stops = [
+      { id: 1, name: '京阪 伏見稻荷站', lat: 34.9665, lon: 135.7689, time: '08:40', mode: 'train', seg: '淀屋橋搭特急➔丹波橋轉乘（約 50 分，¥480）', tip: '出站往東走約 450m（5–6 分）即達伏見稻荷正門。', area: 'fushimi' },
+      { id: 2, name: '伏見稻荷・千本鳥居', lat: 34.9675, lon: 135.7755, time: '08:45–10:30', mode: 'walk', seg: '車站來回＋奧社奉拜所折返：約 1.8–2.2 km', tip: '過奧社奉拜所多拍 10 分鐘就折返，不爬整座山。', area: 'fushimi' },
+      { id: 3, name: '京阪 清水五條站', lat: 34.9961, lon: 135.7687, time: '10:55', mode: 'train', seg: '京阪往北 3 站（約 6 分，¥240）', tip: '出站搭計程車上清水寺，省下 1.4 km 上坡。', area: 'higashiyama' },
+      { id: 4, name: '清水寺', lat: 34.9949, lon: 135.7850, time: '11:15–13:00', mode: 'taxi', seg: '計程車約 1.5 km（5–8 分）；境內繞行約 0.8 km', tip: '逛完舞台與音羽瀑布，出仁王門後一路下坡。', area: 'higashiyama' },
+      { id: 5, name: '三年坂・二年坂・八坂之塔', lat: 34.9985, lon: 135.7802, time: '13:00–15:15', mode: 'walk', seg: '清水寺下坡過來：約 0.7 km（純走 10–12 分）', tip: '沿途吃午餐、逛伴手禮與星巴克二寧坂茶屋。', area: 'higashiyama' },
+      { id: 6, name: '八坂神社（經寧寧之道）', lat: 35.0037, lon: 135.7785, time: '15:30–16:15', mode: 'walk', seg: '二年坂走過來：約 0.7 km（純走 10–12 分）', tip: '平路與緩下坡，走起來輕鬆。', area: 'higashiyama' },
+      { id: 7, name: '花見小路・祇園', lat: 35.0029, lon: 135.7751, time: '16:30–17:15', mode: 'walk', seg: '八坂神社走過來：約 0.3 km（約 5 分）', tip: '16:48 日落後點燈散步拍照，接著過四條大橋吃晚餐。', area: 'higashiyama' },
+      { id: 8, name: '京都河原町ガーデン 8F', lat: 35.0037, lon: 135.7694, time: '17:30–19:30', mode: 'food', seg: '花見小路過橋走過來：約 0.5 km（約 5–6 分）', tip: '晚餐現場選 もりもり寿し（迴轉壽司）或 炭櫓（鰻魚飯），同層還有圓堂天婦羅。', area: 'higashiyama' },
+      { id: 9, name: '京阪 祇園四條站', lat: 35.0038, lon: 135.7721, time: '20:00', mode: 'train', seg: '從 8F 走回車站：約 0.25–0.3 km（約 3–4 分）', tip: '搭京阪特急 50 分鐘免轉車直回淀屋橋（¥490）。', area: 'higashiyama' }
+    ];
+    const kamoRiver = [[35.013,135.7715],[35.0038,135.7713],[34.996,135.7681],[34.985,135.7662],[34.974,135.7640],[34.960,135.7615]];
+    const keihanLine = [[34.960,135.7690],[34.9665,135.7689],[34.978,135.7680],[34.990,135.7685],[34.9961,135.7687],[35.0038,135.7721],[35.012,135.7725]];
+    const views = {
+      full: { minLat: 34.961, maxLat: 35.012, minLon: 135.748, maxLon: 135.794 },
+      higashiyama: { minLat: 34.9915, maxLat: 35.0086, minLon: 135.7605, maxLon: 135.7890 }
+    };
+    let mapView = 'full';
+    let selStop = 8;
+
+    function proj(lat, lon, b) {
+      const w = 460, h = 320, px = 28, py = 26;
+      return [
+        px + ((lon - b.minLon) / (b.maxLon - b.minLon)) * (w - px * 2),
+        h - py - ((lat - b.minLat) / (b.maxLat - b.minLat)) * (h - py * 2)
+      ];
+    }
+    function poly(arr, b) {
+      return arr.map(([la, lo]) => proj(la, lo, b).map(v => v.toFixed(1)).join(',')).join(' ');
+    }
+    function renderDay3Map() {
+      const svg = document.getElementById('day3-svg');
+      const b = views[mapView];
+      const isZoom = mapView === 'higashiyama';
+      let html = '';
+      html += `<polyline points="${poly(kamoRiver, b)}" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="${isZoom ? 11 : 9}" stroke-linecap="round"/>`;
+      html += `<polyline points="${poly(keihanLine, b)}" fill="none" stroke="#0ea5e9" stroke-opacity="0.3" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+
+      const segs = [
+        { a:1, c:2, col:'#ef4444', d:'', lbl:'來回 ~2km', ldx:4, ldy:-11 },
+        { a:1, c:3, col:'#0ea5e9', d:'', lbl:'京阪 6分', ldx:8, ldy:4 },
+        { a:3, c:4, col:'#f59e0b', d:'6 4', lbl:isZoom ? '計程車 5–8分（省1.4km上坡）' : '計程車 5–8分', ldx:isZoom ? 0 : -12, ldy:isZoom ? -9 : 16 },
+        { a:4, c:5, col:'#ef4444', d:'', lbl:isZoom ? '0.7km 下坡' : '', ldx:28, ldy:-6 },
+        { a:5, c:6, col:'#ef4444', d:'', lbl:isZoom ? '0.7km 平路' : '', ldx:34, ldy:4 },
+        { a:6, c:7, col:'#ef4444', d:'', lbl:isZoom ? '0.3km' : '', ldx:10, ldy:15 },
+        { a:7, c:8, col:'#ef4444', d:'', lbl:isZoom ? '0.5km 過橋' : '', ldx:42, ldy:-9 },
+        { a:8, c:9, col:'#10b981', d:'4 3', lbl:isZoom ? '0.3km 回站' : '', ldx:0, ldy:22 }
+      ];
+      segs.forEach(s => {
+        const p1 = stops.find(x => x.id === s.a), p2 = stops.find(x => x.id === s.c);
+        if (isZoom && (p1.area === 'fushimi' || p2.area === 'fushimi')) return;
+        const [x1, y1] = proj(p1.lat, p1.lon, b), [x2, y2] = proj(p2.lat, p2.lon, b);
+        const dyAdj = (s.a === 8 && s.c === 9) ? 3.5 : 0;
+        html += `<line x1="${x1}" y1="${y1 + dyAdj}" x2="${x2}" y2="${y2 + dyAdj}" stroke="${s.col}" stroke-width="2.6" ${s.d ? `stroke-dasharray="${s.d}"` : ''} stroke-linecap="round"/>`;
+        if (s.lbl) {
+          const anchor = (s.a === 1 && s.c === 3) ? 'start' : 'middle';
+          html += `<text x="${(x1+x2)/2 + s.ldx}" y="${(y1+y2)/2 + s.ldy}" text-anchor="${anchor}" font-size="10" font-weight="600" fill="${s.col}">${s.lbl}</text>`;
+        }
+      });
+
+      if (!isZoom) {
+        const [kx, ky] = proj(34.9858, 135.7588, b);
+        html += `<circle cx="${kx}" cy="${ky}" r="4" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="2 2"/>
+                 <text x="${kx}" y="${ky + 15}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.6">京都車站（不經過）</text>`;
+      }
+
+      const offs = {
+        full: { 1:[-14,4,'end',0], 2:[0,21,'middle',0], 3:[-14,4,'end',0], 4:[0,21,'middle',0], 5:[14,4,'start',0], 6:[14,-10,'start',0], 7:[-6,22,'middle',1], 8:[-18,-20,'end',1], 9:[4,-22,'middle',1] },
+        higashiyama: { 3:[-4,22,'start',0], 4:[-8,22,'middle',0], 5:[-14,4,'end',0], 6:[14,-5,'start',0], 7:[4,24,'middle',1], 8:[-8,-24,'end',1], 9:[8,-28,'start',1] }
+      };
+
+      stops.forEach(st => {
+        if (isZoom && st.area === 'fushimi') return;
+        const [x, y] = proj(st.lat, st.lon, b);
+        const isSel = st.id === selStop;
+        const col = st.mode === 'train' ? '#0ea5e9' : st.mode === 'taxi' ? '#f59e0b' : st.mode === 'food' ? '#10b981' : '#ef4444';
+        const [dx, dy, anchor, leader] = offs[mapView][st.id] || [10, 4, 'start', 0];
+        const label = st.id === 5 && !isZoom ? '三・二年坂' : st.id === 8 ? '河原町ガーデン8F' : st.name.replace('（經寧寧之道）', '');
+        html += `<g style="cursor:pointer" onclick="pickStop(${st.id})">
+          ${leader ? `<line x1="${x}" y1="${y}" x2="${x + dx}" y2="${y + dy + (dy < 0 ? 4 : -10)}" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 2"/>` : ''}
+          ${isSel ? `<circle cx="${x}" cy="${y}" r="14" fill="${col}" opacity="0.22"/>` : ''}
+          <circle cx="${x}" cy="${y}" r="${isSel ? 10 : 8.5}" fill="${col}" stroke="#fff" stroke-width="1.8"/>
+          <text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${st.id}</text>
+          <text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-size="10.5" font-weight="${isSel ? '700' : '600'}" fill="currentColor">${label}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = html;
+
+      document.getElementById('day3-pills').innerHTML = stops.map(s =>
+        `<button class="stop-pill ${s.id === selStop ? 'active' : ''}" onclick="pickStop(${s.id})">${s.id}. ${s.name.split('（')[0]}</button>`
+      ).join('');
+
+      const cur = stops.find(s => s.id === selStop);
+      document.getElementById('day3-detail').innerHTML = `
+        <div style="font-weight:700; margin-bottom:2px;">${cur.id}. ${cur.name}（${cur.time}）</div>
+        <div style="margin-bottom:2px;"><strong>${cur.seg}</strong></div>
+        <div style="color:var(--muted);">${cur.tip}</div>
+      `;
+    }
+    function pickStop(id) {
+      selStop = id;
+      if (mapView === 'higashiyama' && id <= 2) {
+        setMapView('full');
+        return;
+      }
+      renderDay3Map();
+    }
+    function setMapView(v) {
+      mapView = v;
+      if (v === 'higashiyama' && selStop <= 2) selStop = 4;
+      document.getElementById('m-full').classList.toggle('active', v === 'full');
+      document.getElementById('m-higa').classList.toggle('active', v === 'higashiyama');
+      renderDay3Map();
+    }
+    renderDay3Map();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
