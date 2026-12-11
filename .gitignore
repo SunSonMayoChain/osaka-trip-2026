@@ -4,8 +4,6 @@
 對話脈絡摘要.md
 .DS_Store
 Thumbs.db
-
-# 本機參考文件與備份（GitHub Pages 僅需 index.html 與 sw.js）
-2026大阪五天四夜行程計畫.md
+OSAKA/
+# 本機重複 HTML 備份（以 index.html 為主）
 2026大阪五天四夜手機行程.html
-images/
